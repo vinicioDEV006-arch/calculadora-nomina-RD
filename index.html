@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de Nómina</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body
+    class="min-h-screen bg-gradient-to-br from-[#6AB6FC] to-[#1E3A] flex items-center justify-center text-slate-100 p-4"
+  >
+    <main
+      class="w-full max-w-md bg-[#20374C] border border-slate-600 rounded-2xl p-6 shadow-2xl space-y-6"
+    >
+      <div>
+        <h1 class="text-2xl font-bold bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">Calculadora de Nómina RD</h1>
+        <p class="text-sm text-slate-400 mt-1">
+          Calcula tus deduciones de ley y tu sueldo neto al instante
+        </p>
+      </div>
+
+      <section class="space-y-4">
+        <div class="space-y-1.5">
+          <label for="salario" class="block text-sm text-slate-300 font-medium"
+            >Sueldo Bruto (RD$)</label
+          >
+          <input
+            type="number"
+            id="salario"
+            placeholder="Ingrese su sueldo bruto"
+            min="0"
+            class="w-full border-slate-700 bg-slate-800 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-emerald-500"
+          />
+        </div>
+      </section>
+
+      <section class="space-y-4">
+        <div class="space-y-1.5">
+          <label
+            for="tipo-pago"
+            class="block text-sm text-slate-300 font-medium"
+            >Frecuencia de Pago</label
+          >
+          <select
+            id="tipo-pago"
+            class="w-full border-slate-700 bg-slate-800 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-emerald-500"
+          >
+            <option value="mensual">Mensual</option>
+            <option value="quincenal">Quincenal</option>
+          </select>
+        </div>
+        <button
+          type="button"
+          id="calcular"
+          class="w-full bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-bold py-3 rounded-lg shadow-lg shadow-emerald-500/20 transition-colors duration-300 transition cursor pointer"
+        >
+          Calcular
+        </button>
+      </section>
+
+      <section
+        class="bg-slate-800/50 border border-slate-800 rounded-xl p-4 space-y-3"
+      >
+        <h2
+          class="text-xs font-semibold uppercase tracking-wider text-slate-400"
+        >
+          Desglose de la Nómina
+        </h2>
+        <div class="flex justify-between items-center text-sm">
+          <span class="text-slate-400">Descuento AFP (2.87%)</span>
+          <span id="res-afp" class="font-medium text-rose-500">RD$ 0.00</span>
+        </div>
+
+        <div class="flex justify-between items-center text-sm">
+          <span class="text-slate-400">Descuento SFS (3.04%)</span>
+          <span id="res-sfs" class="font-medium text-rose-500">RD$ 0.00</span>
+        </div>
+
+        <div class="flex justify-between items-center text-sm">
+          <span class="text-slate-400">Impuesto sobre la Renta (ISR)</span>
+          <span id="res-isr" class="font-medium text-rose-500">RD$ 0.00</span>
+        </div>
+
+        <hr class="border-slate-700" />
+
+        <div class="flex flex-wrap justify-between items-center gap-2 pt-1">
+          <span class="font-semibold text-slate-200 text-sm sm:text-base"
+            >Sueldo Neto a recibir:</span
+          >
+          <span id="res-neto" class="text-lg sm:text-lg font-bold text-emerald-500"
+            >RD$ 0.00</span
+          >
+        </div>
+      </section>
+      
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
